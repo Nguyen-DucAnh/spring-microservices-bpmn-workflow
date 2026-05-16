@@ -27,27 +27,87 @@ By adding the `workflow-service`, we move away from hard-coded business logic to
 - **Service Orchestration**: The workflow service acts as a "brain," coordinating communication between the Customers, Vets, and Visits services.
 - **Visual Process Monitoring**: Capability to track the lifecycle of a business process in real-time.
 
-## 🏗️ Architecture
+---
 
-The system expands the classic PetClinic architecture with a dedicated orchestration layer:
+## 🛠️ Prerequisites & System Requirements <a name="prerequisites"></a>
 
-1.  **Customers Service**: Handles owner and pet metadata.
-2.  **Vets Service**: Manages veterinarian profiles and specialties.
-3.  **Visits Service**: Records and tracks pet health visits.
-4.  **Workflow Service (The Core Evolution)**: Executes BPMN processes and orchestrates cross-service tasks.
-5.  **API Gateway**: Central entry point for all client requests.
-6.  **Infrastructure**: Eureka Discovery, Config Server, and centralized logging.
+Before you begin, ensure your development environment meets the following conditions:
 
-## 🚀 Getting Started
+**Hardware Requirements:**
+- **RAM**: Minimum 8GB (16GB recommended). The microservices ecosystem requires at least **4GB of RAM dedicated to Docker**.
+- **Storage**: ~5GB of free disk space for Docker images and build artifacts.
 
-### Prerequisites
-- **Java 17+**
-- **Docker Desktop**
-- **Maven 3.8+**
+**Software Requirements:**
+1. **Java**: JDK 17 or higher.
+2. **Build Tool**: Maven 3.8+.
+3. **Containerization**: Docker Desktop (Windows/Mac) or Docker Engine (Linux).
+4. **Docker Compose**: Version 2.0+.
+5. **Git**: For version control.
 
-### Quick Installation
+---
 
-1. **Clone the evolved repository**:
-   ```bash
+## 🚀 Installation & Setup Process <a name="instructions"></a>
+
+Follow these steps to get the system up and running on your local machine:
+
+**Instructions:**
+
+1. **Clone the repository:**
+   ```shell
    git clone https://github.com/your-username/spring-petclinic-microservices-bpmn-workflow.git
    cd spring-petclinic-microservices-bpmn-workflow
+   ```
+
+2. **Configure Docker Resources (Crucial):**
+   Ensure Docker has enough resources. In Docker Desktop:
+   - Go to **Settings** > **Resources**.
+   - Set **Memory** to at least **4GB**.
+   - Set **CPUs** to at least **2**.
+
+3. **Build the project:**
+   Use the Maven Wrapper to compile and package all microservices:
+   ```shell
+   ./mvnw clean install -DskipTests
+   ```
+
+4. **Launch the ecosystem:**
+   Use Docker Compose to start all containers (Database, Infrastructure, and Microservices):
+   ```shell
+   docker-compose up -d
+   ```
+
+5. **Verify Service Availability:**
+   The services take a few minutes to initialize. Monitor the **Discovery Server (Eureka)** at [http://localhost:8761](http://localhost:8761). 
+   The system is ready when `CUSTOMERS-SERVICE`, `VETS-SERVICE`, `VISITS-SERVICE`, and `WORKFLOW-SERVICE` appear as **UP**.
+
+---
+
+## 🏗️ Architecture & Endpoints <a name="usage"></a>
+
+The application consists of several specialized microservices. Once running, you can access them at the following locations:
+
+| Service | Purpose | URL |
+| :--- | :--- | :--- |
+| **API Gateway** | Main Entry point & Web UI | [http://localhost:8080](http://localhost:8080) |
+| **Discovery Server** | Eureka Service Registry | [http://localhost:8761](http://localhost:8761) |
+| **Config Server** | Centralized Configuration | [http://localhost:8888](http://localhost:8888) |
+| **Admin Server** | Monitoring Dashboard | [http://localhost:9090](http://localhost:9090) |
+| **Workflow Engine** | BPMN Orchestration Layer | Managed by Workflow Service |
+
+### Default Credentials
+For administrative access to the Monitoring Dashboard (Spring Boot Admin):
+- **Username**: `admin`
+- **Password**: `admin`
+
+---
+
+## 📄 Documentation & Credits
+
+This project honors the architectural patterns of the Spring ecosystem. For base documentation, please visit the [Spring PetClinic documentation](https://spring-petclinic.github.io/).
+
+### Special Thanks
+- **Spring Project Team**: For the original PetClinic microservices framework.
+- **BPMN Community**: For providing the standards to build scalable workflows.
+
+---
+*Developed as an advanced extension of the Spring PetClinic sample application.*
